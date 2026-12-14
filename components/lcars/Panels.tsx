@@ -79,7 +79,7 @@ export function Sections({ sections }: { sections: Section[] }) {
                       href={img.src}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative block overflow-hidden rounded-r-2xl border-2 border-lcars-violet/60 bg-black transition-colors hover:border-lcars-butter"
+                      className="group relative block overflow-hidden rounded-r-2xl border-2 border-lcars-violet/60 bg-white transition-colors hover:border-lcars-butter"
                     >
                       <Image
                         src={img.src}
@@ -126,7 +126,7 @@ export function EntryCard({ entry, index }: { entry: Entry; index: number }) {
       </div>
       <div className="relative mt-[var(--gap)] flex gap-[var(--gap)]">
         <div className={`w-6 shrink-0 ${bg[entry.color]} opacity-60`} />
-        <div className="relative aspect-[16/9] flex-1 overflow-hidden rounded-br-3xl bg-neutral-900">
+        <div className="relative aspect-[16/9] flex-1 overflow-hidden rounded-br-3xl bg-white">
           <Image
             src={entry.image}
             alt=""
