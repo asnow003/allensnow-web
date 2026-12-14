@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * LCARS frame geometry. Every elbow, bar and sidebar reads these, so the whole console
+ * scales together: a thin rail on phones, the full sidebar from the md breakpoint up.
+ */
+:root {
+  --sb: 28px; /* sidebar (vertical bar) width */
+  --r: 20px; /* inner corner radius, also the gap between sidebar and content */
+  --R: 44px; /* outer corner radius, also the elbow height */
+  --bar: 14px; /* horizontal bar thickness */
+  --gap: 5px; /* the black seam between LCARS blocks */
+}
+@media (min-width: 768px) {
+  :root {
+    --sb: 176px;
+    --r: 36px;
+    --R: 84px;
+    --bar: 26px;
+    --gap: 6px;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background: #000;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  ::selection {
+    background: #ff9900;
+    color: #000;
+  }
+  :focus-visible {
+    outline: 3px solid #99ccff;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* An elbow: the sidebar turning into a horizontal bar. Its width is the sidebar plus the
+     inner radius; the black ::after carves out the concave inner corner. */
+  .elbow {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(var(--sb) + var(--r));
+    min-height: var(--R);
+  }
+  .elbow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: var(--r);
+    background: #000;
+  }
+  /* Bar along the bottom, sidebar above: └ */
+  .elbow-bl {
+    border-bottom-left-radius: var(--R);
+  }
+  .elbow-bl::after {
+    top: 0;
+    bottom: var(--bar);
+    border-bottom-left-radius: var(--r);
+  }
+  /* Bar along the top, sidebar below: ┌ */
+  .elbow-tl {
+    border-top-left-radius: var(--R);
+  }
+  .elbow-tl::after {
+    top: var(--bar);
+    bottom: 0;
+    border-top-left-radius: var(--r);
+  }
+
+  .lcars-bar {
+    display: flex;
+    gap: var(--gap);
+    height: var(--bar);
+    flex-shrink: 0;
+    margin-left: var(--gap);
+    min-width: 0;
+  }
+
+  /* Rounded LCARS button: label sits toward the right end, black on color. */
+  .lcars-pill {
+    @apply inline-flex h-9 items-center justify-end rounded-full px-5 pb-px text-base uppercase tracking-wider text-black transition-[filter] duration-150 hover:brightness-125 active:brightness-75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
