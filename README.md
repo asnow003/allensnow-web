@@ -1,61 +1,35 @@
-# Allen Snow's website
+# allensnow-web
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Source for [www.allensnow.com](https://www.allensnow.com) — a [Next.js](https://nextjs.org/) (App Router) site
+with TypeScript and Tailwind CSS, styled after the LCARS consoles of *Star Trek: The Next Generation*,
+statically exported and deployed to GitHub Pages.
 
-## Available Scripts
+## Getting Started
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev
+```
 
-### `yarn install`
+Open [http://localhost:3000](http://localhost:3000).
 
-Do this first to install all the required packages to run the website.
+## Editing content
 
+All text, links and images live in `lib/content.ts`. Each entry there becomes a card on the home page,
+a sidebar button, and (unless it has `external` set) its own page at `/<slug>`. Images go in
+`public/images/`; the resume PDF is `public/media/resume.pdf`.
 
-### `yarn start`
+## Layout
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- `components/lcars/Frame.tsx` — the LCARS console (header frame, sidebar, footer) around every page.
+- `components/lcars/Panels.tsx` — page headers, sections, pill buttons and home-page cards.
+- `components/lcars/Sound.tsx` + `lib/sound.ts` — optional console chirps (Web Audio, off by default).
+- `app/globals.css` — the frame geometry (sidebar width, elbow radii, bar thickness) as CSS variables.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Deployment
 
-### `yarn test`
+Every push to `main` runs `.github/workflows/nextjs.yml`, which builds the static export (`out/`) and
+deploys it to GitHub Pages. The repository's Pages source must be set to **GitHub Actions**
+(Settings → Pages → Build and deployment). The custom domain is kept in `public/CNAME`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-
-### `yarn deploy`
-
-Builds and deploys the app to github pages. 
-After deploying make sure to go back to github settings and "pages" to update to the correct domain again.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-## Resources
-
-[Components MUI](https://mui.com/)
-
-[Animate and scroll](https://codepen.io/alvarotrigo/pen/PoKamZy),
-
-[React animate](https://www.npmjs.com/package/react-scroll-parallax),
-
-[GitHub pages deploy](https://github.com/gitname/react-gh-pages),
-
-[Components](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/class_components/),
-
-[Router](https://create-react-app.dev/docs/adding-a-router/)
+Firebase Analytics (project `allensnowcom`) loads in production builds only; see `components/Analytics.tsx`.
